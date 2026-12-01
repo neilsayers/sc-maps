@@ -155,7 +155,7 @@ final class MapShortcode implements Hookable
             id="<?php echo \esc_attr($id); ?>"
             class="scm-map-display"
             style="height: <?php echo \esc_attr((string) $height); ?>px;"
-            data-config="<?php echo \esc_attr((string) \wp_json_encode($config)); ?>"
+            data-config="<?php echo \htmlspecialchars((string) \wp_json_encode($config), ENT_QUOTES, 'UTF-8', true); // double-encode on purpose: esc_attr() leaves an existing &quot; alone, which the browser decodes back to a raw quote and breaks the JSON ?>"
         ></div>
         <?php if ($markers === []) : ?>
             <p class="scm-map-empty">No locations to show yet.</p>
